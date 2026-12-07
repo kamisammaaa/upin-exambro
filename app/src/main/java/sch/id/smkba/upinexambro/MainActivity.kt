@@ -6,6 +6,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.ActionMode
 import android.view.View
 import android.view.WindowManager
 import android.webkit.WebChromeClient
@@ -80,6 +81,23 @@ class MainActivity : AppCompatActivity() {
                 val uri = request?.url ?: return false
                 return !isAllowedUri(uri)
             }
+
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                view?.evaluateJavascript(
+                    """
+                    (function() {
+                      if (!document.getElementById('upin-nocopy-style')) {
+                        var s = document.createElement('style');
+                        s.id = 'upin-nocopy-style';
+                        s.textContent = '*:not(input):not(textarea) { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }';
+                        document.head && document.head.appendChild(s);
+                      }
+                    })();
+                    """.trimIndent(),
+                    null
+                )
+            }
         }
 
         btnReload.setOnClickListener {
@@ -151,6 +169,12 @@ class MainActivity : AppCompatActivity() {
             }
             .setNegativeButton("Batal", null)
             .show()
+    }
+
+    override fun onActionModeStarted(mode: ActionMode?) {
+        super.onActionModeStarted(mode)
+        // Tutup menu Copy/Cut/Share bawaan Android WebView secara paksa
+        mode?.finish()
     }
 
     override fun onResume() {
