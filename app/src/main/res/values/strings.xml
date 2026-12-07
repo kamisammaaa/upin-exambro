@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">UPIN ExamBro</string>
+    <string name="app_banner">UPIN CBT • Mode Ujian Aman</string>
+    <string name="reload_desc">Muat Ulang Halaman</string>
+    <string name="exit_desc">Keluar Aplikasi</string>
+</resources>
